@@ -1,48 +1,35 @@
-# BasicaoFullstack-main
- 
-## About 
+# Full stack workshop, 2023
 
-Welcome to the repository for the **Fullstack Basic Workshop** hosted by [Engenharia do Futuro](https://www.linkedin.com/company/engenharia-do-futuro/). This repository serves as the starting point for the workshop project. The backend portion of the project has been developed by [Lucas Silva Ennes](https://github.com/Schukuratsu), and the frontend has been created by [Lucas Henrique Diniz Ostroski](https://github.com/LucasHenriqueDiniz).
+<img src=".github/shelf.webp" alt="The bookshelf: five example books with their covers, and a card to add another" width="100%" />
 
-### Workshop Details
+A bookshelf built during the basic full stack workshop of [Engenharia do Futuro](https://www.linkedin.com/company/engenharia-do-futuro/), in August 2023. The page lists the books and adds new ones, and the API also edits and removes them.
 
-- Workshop Hosted by: [Engenharia do Futuro](https://www.linkedin.com/company/engenharia-do-futuro/)
-- Backend Developer: [Lucas Silva Ennes](https://github.com/Schukuratsu)
-- Frontend Developer: [Lucas Henrique Diniz Ostroski](https://github.com/LucasHenriqueDiniz)
-- Project Start Repository: [Link to Project Start Repository](#future-link-to-start-repository)
-- Final Version Repository: [Link to Final Version Repository](#future-link-to-final-repository)
+[Lucas Silva Ennes](https://github.com/Schukuratsu) made the backend and I made the frontend. The repository is archived: it stays as it was at the end of the workshop.
 
-### Getting Started
+## Running it
 
-To begin working with this project's frontend, ensure you have Node.js installed and follow these steps:
+The API needs Python 3.10 or newer and [Poetry](https://python-poetry.org). The example books are already in its SQLite file.
 
-1. Install project dependencies:
-   ```bash
-   npm install
-   npm run dev
-    ```
+```bash
+cd server
+poetry install
+poetry run task db-upgrade
+poetry run task dev        # http://localhost:5000
+```
 
-For the backend, follow these instructions:
+The page, in another terminal, needs Node:
 
-Install Poetry if not already installed:
+```bash
+cd web-client
+npm install
+npm run dev
+```
 
-   ```bash
-    pip install poetry
-    Navigate to the server folder and install dependencies:
-    ```
+## How it was made
 
-    ```bash
-    poetry install
-    Copy .env.example and rename it as .env.
-    ```
+- **`server/`**: Flask with Flask-RESTX and SQLAlchemy. The routes are in `app/controller`, the rules in `app/service` and the table in `app/model`.
+- **`web-client/`**: React and TypeScript with Vite and Ant Design.
 
-Update the database (sqlite is used):
+## License
 
-    ```bash
-    poetry run task db-upgrade
-    Start the server:
-    ```
-
-    ```bash
-    poetry run task dev
-    ```
+[MIT](LICENSE)
